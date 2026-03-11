@@ -1,0 +1,299 @@
+PollFlow — Complete Website Structure & Functionality
+
+PollFlow is a SaaS-grade, AI-powered live polling and engagement platform designed for educational institutions, tutors, trainers, and students. The platform enables real-time voice transcription, AI-generated polls, live participation, and analytics — all scoped at an organisation level.
+
+The website is divided into public flows, authentication & onboarding, and role-based dashboards (Host & Student).
+
+1️⃣ Landing Page (Public Entry Point)
+Purpose
+
+Clearly communicate what PollFlow does
+
+Help users quickly identify their role
+
+Guide users into the correct onboarding flow
+
+Structure
+
+Hero Section
+
+Clear value proposition: AI-powered live polling from voice
+
+One primary CTA: Get Started
+
+Secondary link: Join a Session
+
+Role Split
+
+“For Hosts” → Create sessions, run AI polls
+
+“For Students” → Join sessions, answer polls
+
+How It Works
+
+Create session → Speak → Polls generated → Students respond
+
+Why PollFlow
+
+Real-time transcription
+
+AI-generated questions
+
+Organisation-based system
+
+Final CTA
+
+Create an account
+
+❌ No clutter
+❌ No dashboard previews
+❌ No unnecessary CTAs
+
+2️⃣ Authentication: Signup & Sign-In (SaaS-Grade)
+Key Principles Implemented
+
+No redundant login after signup
+
+Role-aware routing
+
+Automatic redirects for authenticated users
+
+Authentication System
+
+Central AuthContext provides:
+
+isAuthenticated
+
+isLoading
+
+getRoleBasedRedirect()
+
+Role-based routing
+
+Hosts → /host
+
+Students → /student
+
+AuthGuard
+
+Protects routes
+
+Redirects users based on role
+
+UX Flow
+
+Signup → Directly to dashboard
+
+Login → Directly to dashboard
+
+Visiting /login or /register while logged in → auto-redirect
+
+This ensures a smooth SaaS experience with zero friction.
+
+3️⃣ Organisation-First Onboarding System (Core Architecture)
+
+PollFlow is designed around organisations, not individuals.
+
+🏢 Host Onboarding Flow
+Step 1: Select Host Category
+
+Educator (Teachers / Professors)
+
+Tutor / Coach
+
+Trainer / Facilitator
+
+Step 2: Dynamic Category-Based Form
+
+Form fields change based on category:
+
+Educator
+
+Name
+
+Subject taught
+
+Department
+
+Organisation / Institution name
+
+Organisation email
+
+Tutor / Coach
+
+Name
+
+Domain / Skill
+
+Academy / Organisation name
+
+Email
+
+Trainer
+
+Name
+
+Training domain
+
+Company / Organisation
+
+Work email
+
+➡️ Organisation becomes a container for:
+
+Sessions
+
+Students
+
+Analytics
+
+Reports
+
+🎓 Student Onboarding Flow
+
+No category selection
+
+Register using:
+
+Organisation email
+
+Roll number / ID
+
+Organisation is auto-identified and validated
+
+System-Level Impact
+
+All sessions are organisation-scoped
+
+Students only see data from their organisation
+
+Hosts manage only their organisation’s sessions
+
+Analytics become clean, meaningful, and structured
+
+Database & System Design
+
+Database Layer
+
+organisations table (name, domain, type)
+
+host_profiles table (category-specific fields)
+
+users table with organisation_id and role
+
+Backend
+
+Organisation creation & lookup APIs
+
+Enhanced registration logic
+
+Org-validated student registration
+
+Frontend
+
+Multi-step signup for hosts
+
+Dynamic form rendering
+
+Org-aware dashboards
+
+4️⃣ Dashboards (Role-Based)
+Host Dashboard
+
+Overview of active & past sessions
+
+Organisation-level metrics
+
+Entry point to Live Session Studio
+
+Access to reports & analytics
+
+Student Dashboard
+
+Join session
+
+View active / past sessions
+
+Personal performance stats
+
+Leaderboard (if enabled)
+
+5️⃣ Host Experience (Live Session Studio)
+
+The core product experience.
+
+Capabilities
+
+Create sessions with:
+
+Session name
+
+Poll mode (AI / Manual / Hybrid)
+
+CSV upload for participant invites
+
+Auto-generate unique room codes
+
+Email invitations sent automatically (Resend API)
+
+Live Session Flow
+
+Start / Pause / Mute / Resume audio
+
+Real-time voice transcription
+
+AI-generated poll questions from transcription
+
+Manual poll creation (if enabled)
+
+Host can preview student UI (read-only) during live session
+
+⚠️ Host can only switch to student view while session is running
+⚠️ Students can never switch to host
+
+6️⃣ Student Experience (During Live Session)
+Capabilities
+
+Join via room code or email link
+
+Waiting screen until host starts
+
+Live transcription view
+
+Receive and answer polls in real time
+
+View:
+
+Accuracy
+
+Participation
+
+Leaderboard (if enabled)
+
+State-Driven UX
+
+Waiting → Live → Ended
+
+No manual actions required
+
+UI reacts automatically to session state
+
+7️⃣ Analytics & Reports
+
+Session-level analytics:
+
+Engagement %
+
+Poll accuracy
+
+Participation trends
+
+Organisation-scoped reports
+
+Exportable session summaries
+
+Student-level performance insights
+
+🧠 Final Summary (One Paragraph)
+
+PollFlow is a SaaS-grade, organisation-centric platform that enables hosts to run live sessions where speech is transcribed in real time and converted into intelligent polls using AI. With seamless onboarding, role-based dashboards, live audio control, automated email invitations, and real-time analytics, PollFlow transforms traditional virtual classes and meetings into interactive, data-driven experiences for both hosts and students.
